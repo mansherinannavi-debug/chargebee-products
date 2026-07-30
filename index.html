@@ -1,0 +1,290 @@
+<style>
+* { box-sizing: border-box; }
+body { font-family: var(--font-sans); color: var(--text-primary); margin: 0; }
+
+.container { padding: 2rem 0; }
+
+.problem-section {
+  margin-bottom: 3rem;
+  padding: 0 1.5rem;
+}
+
+.problem-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.problem-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.fragmented-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.fragment-card {
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.fragment-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.fragment-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.divider {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 2rem 0;
+  padding: 0 1.5rem;
+}
+
+.journey-section {
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.journey-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--border-strong), var(--border));
+}
+
+.timeline-item {
+  margin-left: 60px;
+  padding: 16px;
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -44px;
+  top: 20px;
+  width: 28px;
+  height: 28px;
+  background: var(--surface-2);
+  border: 2px solid var(--fill-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-item:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  transform: translateX(4px);
+}
+
+.timeline-stage {
+  font-size: 13px;
+  color: var(--text-accent);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.timeline-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.timeline-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.timeline-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.product-badge {
+  background: var(--bg-accent);
+  color: var(--text-accent);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tagline-section {
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  background: var(--surface-1);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.tagline-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+</style>
+
+<div class="container">
+  <div class="problem-section">
+    <div class="problem-title">The fragmentation problem</div>
+    <div class="problem-subtitle">Today's AI companies are forced to assemble a patchwork of point solutions, each owning a separate function in the revenue workflow.</div>
+    
+    <div class="fragmented-grid">
+      <div class="fragment-card">
+        <div class="fragment-icon">💳</div>
+        <div>Stripe</div>
+        <div style="font-size: 11px; margin-top: 4px; color: var(--text-muted);">Payments</div>
+      </div>
+      <div class="fragment-card">
+        <div class="fragment-icon">📋</div>
+        <div>CLM Tools</div>
+        <div style="font-size: 11px; margin-top: 4px; color: var(--text-muted);">Contracts</div>
+      </div>
+      <div class="fragment-card">
+        <div class="fragment-icon">📊</div>
+        <div>Metronome</div>
+        <div style="font-size: 11px; margin-top: 4px; color: var(--text-muted);">Usage Billing</div>
+      </div>
+      <div class="fragment-card">
+        <div class="fragment-icon">🔀</div>
+        <div>Custom</div>
+        <div style="font-size: 11px; margin-top: 4px; color: var(--text-muted);">Integrations</div>
+      </div>
+    </div>
+    
+    <div style="background: var(--bg-warning); border-left: 3px solid var(--fill-warning); padding: 12px; border-radius: 4px; margin-top: 1.5rem;">
+      <div style="font-size: 13px; color: var(--text-warning); font-weight: 500;">The integration tax</div>
+      <div style="font-size: 12px; color: var(--text-warning); margin-top: 6px; line-height: 1.5;">
+        Four product catalogs. One customer. No connected system. This friction compounds over 6–18 months as teams waste cycles on manual reconciliation, data syncs, and support tickets.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">
+    ↓ The unified journey ↓
+  </div>
+
+  <div class="journey-section">
+    <div class="journey-title">Chargebee owns the full revenue workflow</div>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-stage">Stage 1: Deal</div>
+        <div class="timeline-title">Quote to revenue in one flow</div>
+        <div class="timeline-description">Sales creates and sends proposals. All terms live inside billing, so there's no reconciliation gap when the deal closes.</div>
+        <div class="timeline-products">
+          <div class="product-badge">CPQ</div>
+          <div class="product-badge">Billing</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-stage">Stage 2: Payment</div>
+        <div class="timeline-title">40+ gateways, unified retry logic</div>
+        <div class="timeline-description">Chargebee's payment intelligence diagnoses failures in 15 minutes. ML-powered dunning recovers failed payments automatically with context from your entire billing history.</div>
+        <div class="timeline-products">
+          <div class="product-badge">Payments</div>
+          <div class="product-badge">Billing</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-stage">Stage 3: Usage</div>
+        <div class="timeline-title">Meter usage, enforce limits, bill outcomes</div>
+        <div class="timeline-description">Real-time usage tracking, prepaid credits, overage handling. Entitlements sit inside billing so your product's enforcement matches what's actually being invoiced.</div>
+        <div class="timeline-products">
+          <div class="product-badge">Billing</div>
+          <div class="product-badge">Entitlements</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-stage">Stage 4: Revenue</div>
+        <div class="timeline-title">Audit-ready revenue recognition</div>
+        <div class="timeline-description">Automated ASC 606 compliance. Usage-based, contract-based, variable consideration—all derived from the same billing source of truth. No second system of record.</div>
+        <div class="timeline-products">
+          <div class="product-badge">RevRec</div>
+          <div class="product-badge">Billing</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-stage">Stage 5: Retention</div>
+        <div class="timeline-title">Grow your subscribers with experiments</div>
+        <div class="timeline-description">Run upgrade, upsell, and win-back experiments. Every variant is priced and contracted inside billing, so you ship faster and measure LTV impact immediately.</div>
+        <div class="timeline-products">
+          <div class="product-badge">Growth</div>
+          <div class="product-badge">Billing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline-section">
+    <div class="tagline-text">
+      Each product owns a lane.<br/>
+      Chargebee owns the journey.
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.timeline-item').forEach(item => {
+    item.addEventListener('mouseenter', function() {
+      this.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
+    });
+    item.addEventListener('mouseleave', function() {
+      this.style.boxShadow = 'none';
+    });
+  });
+</script>
